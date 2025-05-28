@@ -1,3 +1,6 @@
+[![Python](https://img.shields.io/badge/Python-3.11-3776AB?style=flat&logo=python&logoColor=white)](https://www.python.org) [![Flask](https://img.shields.io/badge/Flask-000000?style=flat&logo=flask&logoColor=white)](https://flask.palletsprojects.com/) [![Pandas](https://img.shields.io/badge/Pandas-150458?style=flat&logo=pandas&logoColor=white)](https://pandas.pydata.org/) [![NumPy](https://img.shields.io/badge/NumPy-013243?style=flat&logo=numpy&logoColor=white)](https://numpy.org/) [![Scikit-learn](https://img.shields.io/badge/Scikit--learn-F7931E?style=flat&logo=scikit-learn&logoColor=white)](https://scikit-learn.org/) [![Bootstrap](https://img.shields.io/badge/Bootstrap_4-7952B3?style=flat&logo=bootstrap&logoColor=white)](https://getbootstrap.com/) ![Pickle](https://img.shields.io/badge/Pickle-serialization-green)
+
+
 # 📚 Book Recommendation System
 A content-based recommendation system that suggests similar books based on a given input using cosine similarity on user-book interaction data.
 
