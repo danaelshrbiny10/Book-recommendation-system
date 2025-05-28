@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Book Recommender System</title>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Bootstrap 4 -->
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+
+    <style>
+        body {
+            background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+            font-family: 'Roboto', sans-serif;
+            color: #ffffff;
+        }
+
+        .navbar {
+            background-color: #ff6f61 !important;
+        }
+
+        .navbar-brand,
+        .nav-link {
+            color: white !important;
+            font-weight: bold;
+        }
+
+        .nav-link:hover {
+            text-decoration: underline;
+        }
+
+        h1 {
+            margin: 30px 0;
+            font-size: 48px;
+            font-weight: 700;
+            text-align: center;
+        }
+
+        .form-control {
+            height: 50px;
+            font-size: 18px;
+            border-radius: 10px;
+        }
+
+        .btn-warning {
+            font-size: 18px;
+            border-radius: 10px;
+            padding: 10px 20px;
+        }
+
+        .card {
+            background-color: #1e2a38;
+            border: none;
+            border-radius: 15px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: scale(1.05);
+        }
+
+        .card-img-top {
+            border-top-left-radius: 15px;
+            border-top-right-radius: 15px;
+            height: 250px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card p,
+        .card h4 {
+            margin: 10px 0;
+            color: #f1f1f1;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg">
+        <a class="navbar-brand" href="/">Book Recommender System</a>
+        <div class="collapse navbar-collapse">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item"><a class="nav-link" href="/">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="/recommend">Recommend</a></li>
+                <li class="nav-item"><a class="nav-link" href="mailto:danaelshrbiny55@gmail.com">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Recommend Books</h1>
+        <div class="row">
+            <div class="col-md-12">
+                <form action="/recommend_books" method="post" class="mb-5">
+                    <input name="user_input" type="text" class="form-control mb-3" placeholder="Enter a book title...">
+                    <input type="submit" class="btn btn-lg btn-warning" value="Get Recommendations">
+                </form>
+            </div>
+
+            {% if message %}
+                <div class="alert alert-warning mt-3" role="alert">
+                    {{ message }}
+                </div>
+            {% endif %}
+
+            {% if data %}
+                {% for i in data %}
+                    <div class="col-md-3 mb-5">
+                        <div class="card">
+                            <img class="card-img-top" src="{{ i[2] }}" alt="Book Cover">
+                            <div class="card-body">
+                                <p>{{ i[0] }}</p>
+                                <h4>{{ i[1] }}</h4>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+
+</body>
+</html>
