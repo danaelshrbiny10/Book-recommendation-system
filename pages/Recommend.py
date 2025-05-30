@@ -13,16 +13,6 @@ popular_df, pt, books, similarity_scores = load_data()
 user_input = st.text_input("Enter a book title:", key="input_book")
 
 if st.button("Get Recommendations") and user_input:
-    """Get book recommendations based on user input.
-    This function retrieves book recommendations based on the user's input title.
-    Args:
-        user_input (str): The title of the book entered by the user.
-    Returns:
-        None
-    If the book is found in the dataset, it retrieves similar books based on precomputed similarity scores.
-    If the book is not found, it displays a warning message.
-    Displays the top 3 similar books with their images, titles, and authors.
-    """
     try:
         index = np.where(pt.index == user_input)[0][0]
         sim_scores = list(enumerate(similarity_scores[index]))
