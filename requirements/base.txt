@@ -10,7 +10,7 @@ GitPython==3.1.44
 idna==3.10
 itsdangerous==2.2.0
 Jinja2==3.1.6
-jsonschema==4.24.0
+jsonschema==4.24.1
 jsonschema-specifications==2025.4.1
 MarkupSafe==3.0.2
 narwhals==1.41.0
